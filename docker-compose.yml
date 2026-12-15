@@ -1,7 +1,6 @@
 services:
   ollama:
     image: ollama/ollama:latest
-    container_name: message-router-ollama
     restart: unless-stopped
     ports:
       - "${OLLAMA_PORT:-11434}:11434"
@@ -24,7 +23,6 @@ services:
 
   ollama-init:
     image: ollama/ollama:latest
-    container_name: message-router-ollama-init
     depends_on:
       ollama:
         condition: service_healthy
@@ -41,7 +39,6 @@ services:
 
   mailhog:
     image: mailhog/mailhog:latest
-    container_name: message-router-mailhog
     restart: unless-stopped
     ports:
       - "${MAILHOG_SMTP_PORT:-1025}:1025"
@@ -51,7 +48,6 @@ services:
     build:
       context: ./api
       dockerfile: Dockerfile
-    container_name: message-router-api
     restart: unless-stopped
     depends_on:
       ollama-init:
